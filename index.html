@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#151515">
+    <meta name="description" content="ShkhTetris — a focused little Tetris game by Shakh.">
+    <title>ShkhTetris — a classic game by Shakh</title>
+    <link rel="icon" href="./assets/favicon.png" type="image/png">
+    <link rel="stylesheet" href="./css/style.css">
+    <script type="module" src="./js/main.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="wordmark" href="./" aria-label="ShkhTetris home">
+          <img class="wordmark-mark" src="./assets/favicon.png" alt="">
+          <span>Shkh<span class="wordmark-accent">Tetris</span></span>
+        </a>
+        <p class="tagline">A classic game by Shakh.</p>
+        <nav class="top-actions" aria-label="Game options">
+          <button class="icon-button" id="help-button" type="button" aria-label="How to play" title="How to play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.7c-1.1 1.1-1.9 1.3-1.9 3"></path><path d="M12 17.5h.01"></path></svg>
+          </button>
+          <button class="icon-button" id="sound-button" type="button" aria-label="Turn sound on" aria-pressed="false" title="Sound off">
+            <svg class="sound-on-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18 5.5a9 9 0 0 1 0 13"></path></svg>
+            <svg class="sound-off-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="m16 9 5 6m0-6-5 6"></path></svg>
+          </button>
+          <button class="icon-button" id="pause-button" type="button" aria-label="Pause game" title="Pause (P)">
+            <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM15 5h3v14h-3z"></path></svg>
+            <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"></path></svg>
+          </button>
+        </nav>
+      </header>
+
+      <main class="game-layout">
+        <aside class="side-column left-column" aria-label="Piece and score information">
+          <section class="panel preview-panel" aria-labelledby="hold-heading">
+            <div class="panel-heading">
+              <h2 id="hold-heading">Hold</h2>
+              <span class="panel-key">C</span>
+            </div>
+            <canvas class="preview-canvas" id="hold-canvas" width="160" height="120" aria-label="Held piece preview"></canvas>
+          </section>
+
+          <section class="panel score-panel" aria-label="Score statistics">
+            <div class="stat-row primary-stat">
+              <span>Score</span>
+              <strong id="score-value">000000</strong>
+            </div>
+            <div class="stat-row">
+              <span>Best</span>
+              <strong id="best-value">000000</strong>
+            </div>
+            <div class="stat-row">
+              <span>Level</span>
+              <strong id="level-value">01</strong>
+            </div>
+            <div class="stat-row">
+              <span>Lines</span>
+              <strong id="lines-value">00</strong>
+            </div>
+          </section>
+
+          <section class="panel next-panel" aria-labelledby="next-heading">
+            <div class="panel-heading">
+              <h2 id="next-heading">Up next</h2>
+              <span class="panel-caption">01 / 05</span>
+            </div>
+            <canvas class="preview-canvas" id="next-canvas" width="160" height="120" aria-label="Next piece preview"></canvas>
+          </section>
+        </aside>
+
+        <section class="board-column" aria-label="Tetris game">
+          <div class="board-heading">
+            <div>
+              <span class="eyebrow"><span class="status-dot" id="status-dot"></span><span id="status-label">READY</span></span>
+              <h1>Find your rhythm<span class="title-period">.</span></h1>
+            </div>
+            <button class="text-button" id="restart-button" type="button" title="Restart (R)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"></path><path d="M19 12a7 7 0 1 1-2-5l3 5"></path></svg>
+              <span>Restart</span>
+            </button>
+          </div>
+
+          <div class="board-frame">
+            <canvas id="game-canvas" width="300" height="600" aria-label="Tetris board. Use arrow keys to move and rotate."></canvas>
+            <div class="game-overlay" id="game-overlay">
+              <div class="overlay-card">
+                <span class="overlay-kicker" id="overlay-kicker">SHKHTETRIS / 001</span>
+                <h2 id="overlay-title">One clear<br>at a time.</h2>
+                <p id="overlay-copy">A little focus goes a long way. Stack clean, keep your cool.</p>
+                <button class="primary-button" id="overlay-action" type="button">
+                  <span id="overlay-action-label">Start game</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
+                </button>
+                <p class="overlay-hint" id="overlay-hint">Press Enter or Space to begin</p>
+              </div>
+            </div>
+          </div>
+          <div class="board-footnote">
+            <span>10 × 20 GRID</span>
+            <span class="footnote-divider"></span>
+            <span>SEVEN PIECES. ENDLESS FLOW.</span>
+          </div>
+        </section>
+
+        <aside class="side-column right-column" aria-label="How to play">
+          <section class="panel session-panel">
+            <div class="panel-heading">
+              <h2>Session</h2>
+              <span class="session-index">NO. <span id="session-number">001</span></span>
+            </div>
+            <p class="session-copy">A classic, with room to make it your own.</p>
+            <div class="session-rule"></div>
+            <p class="eyebrow">Quick controls</p>
+            <ul class="control-list">
+              <li><span>Move</span><span class="key-pair"><kbd>←</kbd><kbd>→</kbd></span></li>
+              <li><span>Rotate</span><span class="key-pair"><kbd>↑</kbd><kbd>Z</kbd></span></li>
+              <li><span>Soft drop</span><kbd>↓</kbd></li>
+              <li><span>Hard drop</span><kbd class="wide-key">SPACE</kbd></li>
+              <li><span>Hold piece</span><kbd>C</kbd></li>
+              <li><span>Pause</span><kbd>P</kbd></li>
+            </ul>
+          </section>
+
+          <section class="panel tip-panel">
+            <span class="tip-mark" aria-hidden="true">✳</span>
+            <p><strong>Small tip</strong><br>Clear four lines at once for a Tetris and a bigger score.</p>
+          </section>
+
+          <div class="mobile-controls" aria-label="Touch controls">
+            <button type="button" data-control="left" aria-label="Move left">←</button>
+            <button type="button" data-control="rotate" aria-label="Rotate clockwise">↻</button>
+            <button type="button" data-control="right" aria-label="Move right">→</button>
+            <button type="button" data-control="down" aria-label="Soft drop">↓</button>
+            <button type="button" data-control="drop" aria-label="Hard drop">DROP</button>
+            <button type="button" data-control="hold" aria-label="Hold piece">HOLD</button>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <p>Made by <a href="https://shako.ge" target="_blank" rel="noopener noreferrer">Shakh<span aria-hidden="true"> ↗</span></a></p>
+        <p class="footer-center">TAKE A BREATH. TAKE YOUR TIME.</p>
+        <p class="footer-credit">BUILT TO PLAY <span aria-hidden="true">/</span> <a href="https://shako.ge" target="_blank" rel="noopener noreferrer">SHAKO.GE</a></p>
+      </footer>
+
+      <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+        <form method="dialog">
+          <button class="dialog-close icon-button" aria-label="Close instructions">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+          </button>
+        </form>
+        <span class="eyebrow">A QUICK NOTE</span>
+        <h2 id="help-title">The controls.</h2>
+        <p>Build complete rows to clear them. The ghost shows where your piece will land. Every ten lines, the pace picks up.</p>
+        <ul class="dialog-controls">
+          <li><span>Move / rotate</span><span><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>Z</kbd></span></li>
+          <li><span>Soft / hard drop</span><span><kbd>↓</kbd> <kbd>SPACE</kbd></span></li>
+          <li><span>Hold / pause</span><span><kbd>C</kbd> <kbd>P</kbd></span></li>
+          <li><span>Restart</span><kbd>R</kbd></li>
+        </ul>
+        <p class="dialog-small">Score: 100 / 300 / 500 / 800 × level for one to four lines. Drops add a point per soft cell and two per hard cell.</p>
+      </dialog>
+    </div>
+  </body>
+</html>
