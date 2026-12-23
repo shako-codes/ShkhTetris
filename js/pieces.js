@@ -1,23 +1,51 @@
 export const TYPES = Object.freeze(["I", "O", "T", "S", "Z", "J", "L"]);
 
 export const COLORS = Object.freeze({
-  I: "#00ff1e",
-  O: "#b4ffba",
-  T: "#29d941",
-  S: "#75ee80",
-  Z: "#45d957",
-  J: "#28b83b",
-  L: "#d0ffd3",
+  I: "#00FFCB",
+  O: "#46FF00",
+  T: "#00ff1e",
+  S: "#fa5b0f",
+  Z: "#ec1839",
+  J: "#1854b4",
+  L: "#f021b2",
 });
 
 const BASE_SHAPES = Object.freeze({
-  I: [[0, 0, 0, 0], [1, 1, 1, 1], [0, 0, 0, 0], [0, 0, 0, 0]],
-  O: [[1, 1], [1, 1]],
-  T: [[0, 1, 0], [1, 1, 1], [0, 0, 0]],
-  S: [[0, 1, 1], [1, 1, 0], [0, 0, 0]],
-  Z: [[1, 1, 0], [0, 1, 1], [0, 0, 0]],
-  J: [[1, 0, 0], [1, 1, 1], [0, 0, 0]],
-  L: [[0, 0, 1], [1, 1, 1], [0, 0, 0]],
+  I: [
+    [0, 0, 0, 0],
+    [1, 1, 1, 1],
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+  ],
+  O: [
+    [1, 1],
+    [1, 1],
+  ],
+  T: [
+    [0, 1, 0],
+    [1, 1, 1],
+    [0, 0, 0],
+  ],
+  S: [
+    [0, 1, 1],
+    [1, 1, 0],
+    [0, 0, 0],
+  ],
+  Z: [
+    [1, 1, 0],
+    [0, 1, 1],
+    [0, 0, 0],
+  ],
+  J: [
+    [1, 0, 0],
+    [1, 1, 1],
+    [0, 0, 0],
+  ],
+  L: [
+    [0, 0, 1],
+    [1, 1, 1],
+    [0, 0, 0],
+  ],
 });
 
 export function rotateMatrix(matrix, direction = 1) {
@@ -34,7 +62,8 @@ export function rotateMatrix(matrix, direction = 1) {
 
 export function getRotations(type) {
   const rotations = [BASE_SHAPES[type].map((row) => row.slice())];
-  for (let turn = 1; turn < 4; turn += 1) rotations.push(rotateMatrix(rotations[turn - 1]));
+  for (let turn = 1; turn < 4; turn += 1)
+    rotations.push(rotateMatrix(rotations[turn - 1]));
   return rotations;
 }
 
